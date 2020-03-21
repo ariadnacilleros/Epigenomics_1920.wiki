@@ -119,7 +119,7 @@ In one hand, we can see that unspecific genes are more expressed when they are m
 
 In the other hand, the genes with stomach specific marking are more expressed in stomach than in colon, which is completely expected because these genes are tissue specific and what we wait to see is that they are more expressed in the tissue from where the mark comes from. Even this is observed, the log2(TPMs+1) is not very high in the case of the stomach, which we could say that this is unexpected but taking in count that the expression of a gene is a multifactorial event, this observation could be expected. In the case of sigmoid colon-specific marking, we see that there is more expression of these genes in this organ than in stomach, but here what we can highlight is that even these genes are marked in a tissue specific way, they are also expressed in the other tissue. This could be easily related to the fact that the gene expression depends in many events, and maybe what we are observing is that other epigenomic marks are allowing the expression of these genes in the stomach. But this doesn’t take away that in that in this case we are talking about an H3K4me3 which is ubicated there because of the tissue specificity, and this is reflected in the fact that in general the expression of these set of genes is higher in the sigmoid colon than in the stomach. 
 
-![boxplot](https://user-images.githubusercontent.com/43587721/77225762-70bb7a80-6b72-11ea-9a4d-4f7a7c82e0fb.png)
+![boxplot_expression](https://user-images.githubusercontent.com/43587721/77226044-5c2cb180-6b75-11ea-9788-a95f2c272c5c.png)
 
 **How would you relate the presence of gene with tissue-specific marking with the GO terms obtained?**
 
@@ -129,9 +129,9 @@ In the case of the sigmoid colon, we obtained very few GO terms enriched and wit
 
 In conclusion in the case of the stomach the biological processes where more enriched and strategically associated with this organ due to its immunological role. And in the case of sigmoid colon, the processes weren’t that enriched and few of them have more or less specific meaning in the organ, but even there were specifically marked compared to the stomach, most of the GO terms obtained were general. 
 
-![GO_sigmoid_colon](https://user-images.githubusercontent.com/43587721/77225777-a6f8fa00-6b72-11ea-8c77-3c744bd1b714.png)
-
 ![GO_stomach](https://user-images.githubusercontent.com/43587721/77225778-a7919080-6b72-11ea-92f1-8d1b793feff6.png)
+
+![GO_sigmoid_colon](https://user-images.githubusercontent.com/43587721/77225777-a6f8fa00-6b72-11ea-8c77-3c744bd1b714.png)
 
 ### Venn diagram
 
@@ -139,29 +139,33 @@ In conclusion in the case of the stomach the biological processes where more enr
 
 The greatest number of peaks (5359) are achieved between peaks of the same type in different tissue, like in the case of stomach H3K4me3 and sigmoid colon H3K4me3. This could be due to that the major number of peaks are common and not tissue specific. Also, there is a big number of peaks (5839) between the mark H3K4me3 and POLR2A in both tissues, which could be indicating that there could be a high correlation between these two types of marks. J. Vanhove & M. Pistoni et. al(2016) affirms that “_Gene activity has been linked to high levels of tri and demethylation of histone 3 lysine 4 (H3K4me3/me2) together with the binding of RNA polymerase II (POL2RA) at transcriptional start sites_”. So, the observation of these peaks makes sense because both marks are correlated with gene activity in the same way, and as we said the expression of a gene depends on different events, so probably these two are complementing each other. Another point where we can see a big number of common peaks in the zone where we found the H3K4me3 mark in both tissues and POLR2A in the sigmoid colon (3263). This means that these peaks are founded with H3K4me3 in the stomach and sigmoid colon, but also with POLR2A in the case of the second tissue, respectively. But this doesn’t happen when the distinction mark POLR2A is found in the stomach (428) and not in the sigmoid colon. I didn’t find research on this issue, but it seems for any reason that it is more common to found H3K4me3 mark in sigmoid colon and stomach at the same time than POLR2A in the first tissue, respectively, but not when this happens in the stomach. In general, we can see that there are more common peaks in different tissues when we talk about H3K4me3, but in the case of POLR2A, it seems to have more common peaks within the same tissue than the same mark. Also, a part of these two general ideas, there seems to be a good correlation between H3K4me3 and POLR2A as it was described previously in other publications. 
 
-![Venn Diagram H3K4me3 POLR2A](https://user-images.githubusercontent.com/43587721/77225782-b8420680-6b72-11ea-82d8-00edeb1e799c.png)
+![H3K4me3_POLR2A_Venn](https://user-images.githubusercontent.com/43587721/77225866-a4e36b00-6b73-11ea-943c-03b4820053aa.png)
 
 ### H3K27ac
 
 **(Extra question) Compute the percentage of genes with peaks of H3K4me3 and H3K27ac in the same donor and tissues we have used during hands-on. Provide the code. (We previously have bigBed files for H3K4me3 from the hands-on)**
-`#Obtain ids for H3K27ac
-grep -F H3K27ac-human metadata.tsv |awk 'BEGIN{FS=OFS="\t"} $2=="bigBed_narrowPeak" && $3=="stable_peaks" && $44!="hg19" {print $1, $7, $19}' | sort -k2,2 >> bigBed.peaks.ids.txt
+
+#Obtain ids for H3K27ac
+
+`grep -F H3K27ac-human metadata.tsv |awk 'BEGIN{FS=OFS="\t"} $2=="bigBed_narrowPeak" && $3=="stable_peaks" && $44!="hg19" {print $1, $7, $19}' | sort -k2,2 >> bigBed.peaks.ids.txt`
 
 #Download files 
-awk '$3=="H3K27ac-human"{print $1}' bigBed.peaks.ids2.txt |while read filename; do    wget -P bigBed.files "https://www.encodeproject.org/files/$filename/@@download/$filename.bigBed"; done
+
+`awk '$3=="H3K27ac-human"{print $1}' bigBed.peaks.ids2.txt |while read filename; do    wget -P bigBed.files "https://www.encodeproject.org/files/$filename/@@download/$filename.bigBed"; done`
 
 #Convert bigBed to bed
-awk '$3=="H3K27ac-human"{print $1}' bigBed.peaks.ids.txt |while read filename; do    ../software/bigBedToBed bigBed.files/"$filename".bigBed bed.files/"$filename".bed; done
+
+`awk '$3=="H3K27ac-human"{print $1}' bigBed.peaks.ids.txt |while read filename; do    ../software/bigBedToBed bigBed.files/"$filename".bigBed bed.files/"$filename".bed; done`
 
 #Genes with peaks H3K27ac in both tissues
-grep -F H3K27ac bigBed.peaks.ids.txt |cut -f-2 |while read filename tissue; do    bedtools intersect -a bed.files/gencode.v24.protein.coding.non.redundant.TSS.bed -b bed.files/"$filename".bed -u |  cut -f7 |sort -u > downstream.analyses/peaks.analysis/genes.with.peaks."$tissue".H3K27ac.txt; done
+
+`grep -F H3K27ac bigBed.peaks.ids.txt |cut -f-2 |while read filename tissue; do    bedtools intersect -a bed.files/gencode.v24.protein.coding.non.redundant.TSS.bed -b bed.files/"$filename".bed -u |  cut -f7 |sort -u > downstream.analyses/peaks.analysis/genes.with.peaks."$tissue".H3K27ac.txt; done`
 
 #Venn Diagram
-Rscript ../bin/VennDiagram.4groups.R --setA downstream.analyses/peaks.analysis/genes.with.peaks.stomach.H3K4me3.txt --setB downstream.analyses/peaks.analysis/genes.with.peaks.stomach.H3K27ac.txt --setC downstream.analyses/peaks.analysis/genes.with.peaks.sigmoid_colon.H3K4me3.txt --setD downstream.analyses/peaks.analysis/genes.with.peaks.sigmoid_colon.H3K27ac.txt --output downstream.analyses/peaks.analysis/Venn.Diagram.H3K4me3.H3K27ac.png'
+
+`Rscript ../bin/VennDiagram.4groups.R --setA downstream.analyses/peaks.analysis/genes.with.peaks.stomach.H3K4me3.txt --setB downstream.analyses/peaks.analysis/genes.with.peaks.stomach.H3K27ac.txt --setC downstream.analyses/peaks.analysis/genes.with.peaks.sigmoid_colon.H3K4me3.txt --setD downstream.analyses/peaks.analysis/genes.with.peaks.sigmoid_colon.H3K27ac.txt --output downstream.analyses/peaks.analysis/Venn.Diagram.H3K4me3.H3K27ac.png`
 
 **Provide the Venn Diagram of the intersection.**
 
-![Venn Diagram H3K4me3 H3K27ac](https://user-images.githubusercontent.com/43587721/77225788-c2fc9b80-6b72-11ea-8e45-8409ccc2d7cf.png)
-
-
+![H3K27ac_H3K4me3_Venn](https://user-images.githubusercontent.com/43587721/77226017-12dc6200-6b75-11ea-9697-18cd47441129.png)
 
