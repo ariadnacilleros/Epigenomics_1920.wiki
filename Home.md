@@ -81,6 +81,10 @@ Taking in count that H3K4me3 is a histone mark which is related to the promoters
 
 This information is required in the step in which we build the matrix to compute the correlation between the gene expression and the histone mark. When we build the matrix, we compute the mean of the signal of the mark, so we need to know which position of a canonical gene it is located in. In the case of H3K4me3 we did the mean of the signal in the promoter region, which was defined as ± 2Kb from the Transcriptional Start Site. If we don’t have details regarding the position of the mark respect to the gene, trying to find the “correct” mean signal will be like looking for a needle in a haystack, and we couldn’t perform correctly the correlation. 
 
+![aggregation plot sigmoid_colon](https://user-images.githubusercontent.com/43587721/77225671-7369a000-6b71-11ea-9a96-80bf32959887.png)
+
+![aggregation plot stomach](https://user-images.githubusercontent.com/43587721/77225721-fa1e7d00-6b71-11ea-8652-f941f756de1f.png)
+
 ### Scatter plot
 
 **What type of plot are we using to visualize the correlation between two variables?**
@@ -97,6 +101,10 @@ I wouldn’t expect this degree of correlation, I would expect a degree nearer t
 
 So, the lack of co-factors, like other epigenomic events, and the limitation of the dynamic range of one histone mark compared to the wide range of gene expression levels, could produce this low correlation. 
 
+![scatterplot correlation sigmoid_colon](https://user-images.githubusercontent.com/43587721/77225738-2934ee80-6b72-11ea-8486-559ed13b1a64.png)
+
+![scatterplot correlation stomach](https://user-images.githubusercontent.com/43587721/77225753-4bc70780-6b72-11ea-8eac-044ef8ff320b.png)
+
 ### Boxplot
 
 **During the hands-on session, we have checked the level of expression of genes with tissue-specific H3K4me3 marking. Are these results consistent with the degree of correlation we have observed in point 8?**
@@ -111,6 +119,8 @@ In one hand, we can see that unspecific genes are more expressed when they are m
 
 In the other hand, the genes with stomach specific marking are more expressed in stomach than in colon, which is completely expected because these genes are tissue specific and what we wait to see is that they are more expressed in the tissue from where the mark comes from. Even this is observed, the log2(TPMs+1) is not very high in the case of the stomach, which we could say that this is unexpected but taking in count that the expression of a gene is a multifactorial event, this observation could be expected. In the case of sigmoid colon-specific marking, we see that there is more expression of these genes in this organ than in stomach, but here what we can highlight is that even these genes are marked in a tissue specific way, they are also expressed in the other tissue. This could be easily related to the fact that the gene expression depends in many events, and maybe what we are observing is that other epigenomic marks are allowing the expression of these genes in the stomach. But this doesn’t take away that in that in this case we are talking about an H3K4me3 which is ubicated there because of the tissue specificity, and this is reflected in the fact that in general the expression of these set of genes is higher in the sigmoid colon than in the stomach. 
 
+![boxplot](https://user-images.githubusercontent.com/43587721/77225762-70bb7a80-6b72-11ea-9a4d-4f7a7c82e0fb.png)
+
 **How would you relate the presence of gene with tissue-specific marking with the GO terms obtained?**
 
 In the case of the stomach, we obtained that most of the genes specifically marked in this tissue were involved in the immune system. This makes sense because as it is said in G. Vinghi et. al(2008), “_The gastrointestinal system plays a central role in immune system homeostasis. It is the main route of contact with the external environment and is overloaded every day with external stimuli, sometimes dangerous as pathogens (bacteria, protozoa, fungi, viruses) or toxic substances, in other cases very useful as food or commensal flora. The crucial position of the gastrointestinal system is testified by the huge amount of immune cells that residue within it._” So, we can relate the presence of these genes with tissue-specific marking with the GO terms obtained due to the central role in the immune system of the gastrointestinal system. 
@@ -119,11 +129,17 @@ In the case of the sigmoid colon, we obtained very few GO terms enriched and wit
 
 In conclusion in the case of the stomach the biological processes where more enriched and strategically associated with this organ due to its immunological role. And in the case of sigmoid colon, the processes weren’t that enriched and few of them have more or less specific meaning in the organ, but even there were specifically marked compared to the stomach, most of the GO terms obtained were general. 
 
+![GO_sigmoid_colon](https://user-images.githubusercontent.com/43587721/77225777-a6f8fa00-6b72-11ea-8c77-3c744bd1b714.png)
+
+![GO_stomach](https://user-images.githubusercontent.com/43587721/77225778-a7919080-6b72-11ea-92f1-8d1b793feff6.png)
+
 ### Venn diagram
 
 **Have a look at the Venn diagram generated in the last task. Comment on the number of peaks shared: is there more sharing peaks if different type in the same tissue (e.g. H3K4me3 & POLR2A of the stomach), or between peaks of the same type in different tissues (e.g. H3K4me3 of the stomach and sigmoid colon)?**
 
 The greatest number of peaks (5359) are achieved between peaks of the same type in different tissue, like in the case of stomach H3K4me3 and sigmoid colon H3K4me3. This could be due to that the major number of peaks are common and not tissue specific. Also, there is a big number of peaks (5839) between the mark H3K4me3 and POLR2A in both tissues, which could be indicating that there could be a high correlation between these two types of marks. J. Vanhove & M. Pistoni et. al(2016) affirms that “_Gene activity has been linked to high levels of tri and demethylation of histone 3 lysine 4 (H3K4me3/me2) together with the binding of RNA polymerase II (POL2RA) at transcriptional start sites_”. So, the observation of these peaks makes sense because both marks are correlated with gene activity in the same way, and as we said the expression of a gene depends on different events, so probably these two are complementing each other. Another point where we can see a big number of common peaks in the zone where we found the H3K4me3 mark in both tissues and POLR2A in the sigmoid colon (3263). This means that these peaks are founded with H3K4me3 in the stomach and sigmoid colon, but also with POLR2A in the case of the second tissue, respectively. But this doesn’t happen when the distinction mark POLR2A is found in the stomach (428) and not in the sigmoid colon. I didn’t find research on this issue, but it seems for any reason that it is more common to found H3K4me3 mark in sigmoid colon and stomach at the same time than POLR2A in the first tissue, respectively, but not when this happens in the stomach. In general, we can see that there are more common peaks in different tissues when we talk about H3K4me3, but in the case of POLR2A, it seems to have more common peaks within the same tissue than the same mark. Also, a part of these two general ideas, there seems to be a good correlation between H3K4me3 and POLR2A as it was described previously in other publications. 
+
+![Venn Diagram H3K4me3 POLR2A](https://user-images.githubusercontent.com/43587721/77225782-b8420680-6b72-11ea-82d8-00edeb1e799c.png)
 
 ### H3K27ac
 
@@ -144,6 +160,8 @@ grep -F H3K27ac bigBed.peaks.ids.txt |cut -f-2 |while read filename tissue; do  
 Rscript ../bin/VennDiagram.4groups.R --setA downstream.analyses/peaks.analysis/genes.with.peaks.stomach.H3K4me3.txt --setB downstream.analyses/peaks.analysis/genes.with.peaks.stomach.H3K27ac.txt --setC downstream.analyses/peaks.analysis/genes.with.peaks.sigmoid_colon.H3K4me3.txt --setD downstream.analyses/peaks.analysis/genes.with.peaks.sigmoid_colon.H3K27ac.txt --output downstream.analyses/peaks.analysis/Venn.Diagram.H3K4me3.H3K27ac.png'
 
 **Provide the Venn Diagram of the intersection.**
+
+![Venn Diagram H3K4me3 H3K27ac](https://user-images.githubusercontent.com/43587721/77225788-c2fc9b80-6b72-11ea-8e45-8409ccc2d7cf.png)
 
 
 
